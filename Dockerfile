@@ -5,11 +5,11 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm ci
 
 COPY --from=builder /app/src ./src
 COPY --from=builder /app/mikro-orm.config.ts ./mikro-orm.config.ts
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npm install && npm run m:g:c && npm run m:g:u && npm run seed && npm run build && npm start"]
+CMD ["sh", "-c", "npm run m:g:c && npm run m:g:u && npm run seed && npm run build && npm start"]
