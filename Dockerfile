@@ -21,6 +21,7 @@ RUN npm ci
 COPY --from=builder /app/src ./src
 COPY --from=builder /app/mikro-orm.config.ts ./mikro-orm.config.ts
 COPY --from=builder /app/tsconfig.json ./tsconfig.json
+COPY --from=builder /app/seeder ./seeder
 
 EXPOSE 3000
 
