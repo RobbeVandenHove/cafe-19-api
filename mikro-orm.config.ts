@@ -21,18 +21,11 @@ const config: Options<PostgreSqlDriver> = {
     debug: false,
     extensions: [Migrator, SeedManager],
     seeder: {
-        path: './dist/seeder',
         pathTs: './seeder',
         defaultSeeder: 'DatabaseSeeder',
         glob: '!(*.d).{js,ts}',
         emit: 'ts',
         fileName: (className: string) => className,
-    },
-    migrations: {
-        path: './dist/src/migrations',
-        pathTs: './src/migrations',
-        glob: '!(*.d).{js,ts}',
-        transactional: true,
     },
 };
 
