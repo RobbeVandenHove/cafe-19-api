@@ -25,4 +25,4 @@ COPY --from=builder /app/seeder ./seeder
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "npm run m:g:c && npm run m:g:u && npm run seed && npm run build && npm start"]
+CMD ["sh", "-c", "ls -la /app/seeder && cat /app/seeder/DatabaseSeeder.ts && npm run m:g:c && npm run m:g:u && npm run seed && npm run build && npm start"]
